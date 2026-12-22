@@ -71,13 +71,10 @@ export async function generateMetadata(): Promise<Metadata> {
 			...(seo?.twitterHandle && { site: seo.twitterHandle }),
 		},
 		robots: { index: true, follow: true },
-		...(settings?.faviconUrl && {
-			icons: {
-				icon: settings.faviconUrl,
-				shortcut: settings.faviconUrl,
-				apple: settings.faviconUrl,
-			},
-		}),
+        icons: {
+            icon: '/favicon.ico?v=2',
+            shortcut: '/favicon.ico?v=2',
+        },
 	};
 }
 
