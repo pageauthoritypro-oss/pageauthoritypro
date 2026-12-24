@@ -1,6 +1,6 @@
-# Developer Guide - Page Authority Pro
+# Developer Guide - CTRL Marketing
 
-Welcome to the Page Authority Pro project! This guide will help you understand the project structure, coding patterns, and development workflow.
+Welcome to the CTRL Marketing project! This guide will help you understand the project structure, coding patterns, and development workflow.
 
 ## 📋 Table of Contents
 
@@ -17,7 +17,7 @@ Welcome to the Page Authority Pro project! This guide will help you understand t
 
 ## 🎯 Project Overview
 
-Page Authority Pro is a Next.js 16 application with Sanity CMS integration for content management. The project features:
+CTRL Marketing is a Next.js 16 application with Sanity CMS integration for content management. The project features:
 
 - Server-side rendering with Next.js App Router
 - Real-time content updates with Sanity Live
@@ -70,7 +70,7 @@ Page Authority Pro is a Next.js 16 application with Sanity CMS integration for c
 ## 📁 Folder Structure
 
 ```
-page-authority-pro/
+ctrl-marketing/
 ├── docs/                           # 📚 Documentation
 │   ├── DEVELOPER_GUIDE.md         # This file
 │   ├── ARCHITECTURE.md            # System architecture

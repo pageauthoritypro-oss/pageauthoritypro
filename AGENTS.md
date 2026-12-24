@@ -8,7 +8,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 ---
 
-# Project: Page Authority Pro - Agent Mandates
+# Project: CTRL Marketing - Agent Mandates
 
 ## Tech Stack
 - **Framework:** Next.js 16.2.6 (App Router)

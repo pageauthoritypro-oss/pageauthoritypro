@@ -1,6 +1,6 @@
 # Documentation Overview
 
-Welcome to the Page Authority Pro documentation! This folder contains comprehensive guides for developers working on the project.
+Welcome to the CTRL Marketing documentation! This folder contains comprehensive guides for developers working on the project.
 
 ---
 
@@ -200,7 +200,7 @@ Real-world code examples showing how to use all technologies together.
 ## 🏗️ Project Structure Overview
 
 ```
-page-authority-pro/
+ctrl-marketing/
 ├── docs/                    # 📚 You are here
 │   ├── README.md           # This file
 │   ├── SETUP.md            # Setup guide

@@ -1,6 +1,6 @@
 # Setup Guide
 
-Complete setup instructions for Page Authority Pro.
+Complete setup instructions for CTRL Marketing.
 
 ---
 
@@ -22,7 +22,7 @@ Before starting, ensure you have:
 
 ```bash
 git clone <your-repo-url>
-cd page-authority-pro
+cd ctrl-marketing
 ```
 
 ### 2. Install Dependencies
@@ -106,7 +106,7 @@ For real-time updates and draft mode, you need an API token:
 
 2. **Create New Token**:
    - Click "Add API Token"
-   - Name: "Page Authority Pro Dev"
+   - Name: "CTRL Marketing Dev"
    - Permissions: **Viewer** + **Editor**
    - Copy the token (you won't see it again!)
 

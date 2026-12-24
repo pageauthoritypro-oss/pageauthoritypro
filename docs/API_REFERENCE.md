@@ -1,6 +1,6 @@
 # API Reference
 
-Complete API documentation for Page Authority Pro.
+Complete API documentation for CTRL Marketing.
 
 ---
 
@@ -746,12 +746,12 @@ NEXT_PUBLIC_SITE_URL="http://localhost:3000"
   "success": true,
   "data": {
     "_id": "siteSettings",
-    "title": "Page Authority Pro",
+    "title": "CTRL Marketing",
     "description": "Advanced SEO platform",
     "logoUrl": "https://cdn.sanity.io/images/...",
     "email": "contact@example.com",
     "seo": {
-      "metaTitle": "Page Authority Pro - SEO Tools",
+      "metaTitle": "CTRL Marketing - SEO Tools",
       "metaDescription": "Best SEO platform",
       "keywords": ["seo", "analytics"],
       "ogImageUrl": "https://...",

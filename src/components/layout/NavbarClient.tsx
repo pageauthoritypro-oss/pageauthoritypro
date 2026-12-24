@@ -4,6 +4,8 @@ import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import DynamicIcon from "@/components/DynamicIcon";
+import BrandLogo from '@/components/layout/BrandLogo';
+import { BRAND_NAME } from '@/lib/brand';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import CtaLink from '@/components/CtaLink';
 import { cn } from '@/lib/utils';
@@ -44,15 +46,19 @@ export default function NavbarClient({ links, ctas, logo }: Props) {
       <SectionContainer as='nav' aria-label='Main navigation' className='flex h-16 items-center justify-between'>
         {/* Logo */}
         {(logo?.url || logo?.iconSvg) && (
-          <Link href="/" aria-label={logo.alt} className="shrink-0">
-            <DynamicIcon icon={logo} size={40} className="h-8.5 w-auto" />
+          <Link href="/" aria-label={logo.alt || BRAND_NAME} className="shrink-0">
+            {logo.url ? (
+              <BrandLogo url={logo.url} alt={logo.alt || BRAND_NAME} className="h-14 xl:h-18" />
+            ) : (
+              <DynamicIcon icon={logo} size={40} className="h-8.5 w-auto" />
+            )}
           </Link>
         )}
 
 				{/* Desktop links */}
 				{links.length > 0 && (
-					<div className='hidden min-w-0 items-center gap-8 md:flex'>
-					<ul className='flex items-center gap-8 list-none' role='list'>
+					<div className='hidden min-w-0 items-center gap-5 lg:flex xl:gap-8'>
+					<ul className='flex items-center gap-5 list-none xl:gap-8' role='list'>
 						{visibleLinks.map(({ label, href, openInNewTab, children }, i) => (
 							<li key={i} className={cn(children?.length && 'group relative')}>
 								<Link
@@ -153,7 +159,7 @@ export default function NavbarClient({ links, ctas, logo }: Props) {
 
 				{/* Desktop CTAs */}
 				{ctas.length > 0 && (
-					<div className='hidden md:flex items-center gap-3'>
+					<div className='hidden lg:flex items-center gap-3'>
 						{ctas.map(({ text, href, variant, target }, i) => (
 							<CtaLink
 								key={i}
@@ -169,7 +175,7 @@ export default function NavbarClient({ links, ctas, logo }: Props) {
 
 				{/* Mobile menu */}
 				<Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
-					<SheetTrigger aria-label='Open mobile menu' className='md:hidden p-2 text-white/70 transition-colors hover:text-white'>
+					<SheetTrigger aria-label='Open mobile menu' className='lg:hidden p-2 text-white/70 transition-colors hover:text-white'>
 						<svg width='20' height='20' viewBox='0 0 20 20' fill='none' aria-hidden='true'>
 							<path d='M2 5h16M2 10h16M2 15h16' stroke='currentColor' strokeWidth='1.5' strokeLinecap='round' />
 						</svg>
@@ -181,8 +187,12 @@ export default function NavbarClient({ links, ctas, logo }: Props) {
             onClick={(e) => { if ((e.target as Element).closest("a")) setSheetOpen(false); }}
           >
              {(logo?.url || logo?.iconSvg) && (
-              <Link href="/" aria-label={logo.alt} className="mb-8 block shrink-0">
-                <DynamicIcon icon={logo} size={40} className="h-8.5 w-auto" />
+              <Link href="/" aria-label={logo.alt || BRAND_NAME} className="mb-8 block shrink-0">
+                {logo.url ? (
+              <BrandLogo url={logo.url} alt={logo.alt || BRAND_NAME} className="h-14 xl:h-18" />
+            ) : (
+              <DynamicIcon icon={logo} size={40} className="h-8.5 w-auto" />
+            )}
               </Link>
             )}
 
