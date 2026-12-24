@@ -1,12 +1,12 @@
-import React from "react";
-import type { AdvancedSeoSettings, Page } from "@/sanity/types/advanced";
+import type { AdvancedSeoSettings } from "@/sanity/types/advanced";
 import type { Metadata } from "next";
+import { BRAND_NAME, DEFAULT_OG_IMAGE } from "@/lib/brand";
 
 /**
  * Strips a trailing "| Site Name" suffix from a title, if present.
  * The root layout's title template already appends "| Site Name", so a
  * CMS-authored meta title that also includes it would otherwise render twice
- * (e.g. "Blog | Page Authority Pro | Page Authority Pro").
+ * (e.g. "Blog | CTRL Marketing | CTRL Marketing").
  */
 function stripSiteNameSuffix(title: string, siteName: string): string {
   const suffix = `| ${siteName}`;
@@ -20,18 +20,21 @@ function stripSiteNameSuffix(title: string, siteName: string): string {
 export function generateMetadata(
   seo?: AdvancedSeoSettings,
   siteSeo?: AdvancedSeoSettings,
-  siteName = "Page Authority Pro",
+  siteName = BRAND_NAME,
 ): Metadata {
   const rawTitle = seo?.metaTitle || siteSeo?.metaTitle;
   const title = rawTitle ? stripSiteNameSuffix(rawTitle, siteName) : rawTitle;
   const description = seo?.metaDescription || siteSeo?.metaDescription;
   const ogTitle = seo?.ogTitle || title || siteSeo?.ogTitle;
   const ogDescription = seo?.ogDescription || description || siteSeo?.ogDescription;
-  const ogImage = seo?.ogImageUrl || siteSeo?.ogImageUrl;
+  const ogImage = seo?.ogImageUrl || siteSeo?.ogImageUrl || DEFAULT_OG_IMAGE;
   const twitterHandle = seo?.twitterHandle || siteSeo?.twitterHandle;
 
   const metadata: Metadata = {
-    ...(title && { title }),
+    // A title that already leads with the brand skips the layout's "| Brand" template.
+    ...(title && {
+      title: title.startsWith(`${siteName} `) ? { absolute: title } : title,
+    }),
     ...(description && { description }),
     ...(seo?.keywords?.length && { keywords: seo.keywords }),
     robots: {
@@ -47,7 +50,8 @@ export function generateMetadata(
   metadata.openGraph = {
     ...(ogTitle && { title: ogTitle }),
     ...(ogDescription && { description: ogDescription }),
-    ...(ogImage && { images: [ogImage] }),
+    images: [ogImage],
+    siteName,
     type: "website",
   };
 
@@ -55,7 +59,7 @@ export function generateMetadata(
     card: seo?.twitterCard || siteSeo?.twitterCard || "summary_large_image",
     ...(ogTitle && { title: ogTitle }),
     ...(ogDescription && { description: ogDescription }),
-    ...(ogImage && { images: [ogImage] }),
+    images: [ogImage],
     ...(twitterHandle && { creator: twitterHandle }),
   };
 

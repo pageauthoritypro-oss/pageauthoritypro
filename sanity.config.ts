@@ -25,7 +25,7 @@ const allowedOrigins = envOrigins
 
 export default defineConfig({
   name: "default",
-  title: "Page Authority Pro Sanity Studio",
+  title: "CTRL Marketing Sanity Studio",
   basePath: "/studio",
 
   projectId,

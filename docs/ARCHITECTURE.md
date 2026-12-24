@@ -2,7 +2,7 @@
 
 ## 🏗️ System Architecture
 
-Page Authority Pro follows a modern JAMstack architecture with server-side rendering and real-time content updates.
+CTRL Marketing follows a modern JAMstack architecture with server-side rendering and real-time content updates.
 
 ---
 

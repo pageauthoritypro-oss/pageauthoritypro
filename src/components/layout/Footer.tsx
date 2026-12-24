@@ -1,7 +1,8 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import CtaLink from '@/components/CtaLink';
 import DynamicIcon from '@/components/DynamicIcon';
+import BrandLogo from '@/components/layout/BrandLogo';
+import { BRAND_NAME } from '@/lib/brand';
 import SectionContainer from '@/components/layout/SectionContainer';
 import FooterMap from '@/components/layout/FooterMap';
 import type { SiteSettings } from '@/sanity/types';
@@ -58,15 +59,9 @@ export default function Footer({ settings }: { settings?: SiteSettings | null })
 				<div className='flex flex-col text-center sm:text-left lg:flex-row lg:justify-between gap-12 lg:gap-16 pb-16 lg:pb-24'>
 					<div className='flex flex-col items-center sm:items-start gap-8 lg:w-[304px] lg:shrink-0'>
 						<div className='flex flex-col items-center sm:items-start gap-8'>
-							<Link href='/' aria-label='Page Authority Pro — Home' className='w-fit'>
+							<Link href='/' aria-label={`${BRAND_NAME} — Home`} className='w-fit'>
 								{footerLogo?.url && (
-									<Image
-										src={footerLogo.url}
-										alt={footerLogo.alt ?? ''}
-										width={120}
-										height={40}
-										className='h-10 w-auto object-contain'
-									/>
+									<BrandLogo url={footerLogo.url} alt={BRAND_NAME} className='h-24' />
 								)}
 								{!footerLogo?.url && footerLogo?.iconSvg && (
 									<span dangerouslySetInnerHTML={{ __html: footerLogo.iconSvg }} className='block' />

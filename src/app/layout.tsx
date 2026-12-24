@@ -10,6 +10,8 @@ import { getSiteSettings } from '@/sanity/helpers/settings';
 import { MaintenanceMode } from '@/components/MaintenanceMode';
 import DraftModeBanner from '@/components/DraftModeBanner';
 import { CustomScriptsInjector } from '@/components/CustomScriptsInjector';
+import { BRAND_NAME, DEFAULT_OG_IMAGE, SITE_URL } from '@/lib/brand';
+import { renderJsonLd } from '@/sanity/helpers/seo';
 
 const satoshi = localFont({
 	src: [
@@ -51,10 +53,11 @@ const satoshi = localFont({
 export async function generateMetadata(): Promise<Metadata> {
 	const settings = await getSiteSettings({ cache: true });
 	const seo = settings?.seo;
-	const siteName = settings?.title ?? 'Page Authority Pro';
+	const siteName = settings?.title ?? BRAND_NAME;
 
 	return {
-		metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'https://pageauthoritypro.com'),
+		metadataBase: new URL(SITE_URL),
+		applicationName: siteName,
 		title: {
 			default: seo?.metaTitle ?? `${siteName} — Attorney SEO & Google Ads for Law Firms`,
 			template: `%s | ${siteName}`,
@@ -64,17 +67,13 @@ export async function generateMetadata(): Promise<Metadata> {
 			type: 'website',
 			locale: 'en_US',
 			siteName,
-			...(seo?.ogImageUrl && { images: [seo.ogImageUrl] }),
+			images: [seo?.ogImageUrl ?? DEFAULT_OG_IMAGE],
 		},
 		twitter: {
 			card: (seo?.twitterCard ?? 'summary_large_image') as 'summary' | 'summary_large_image' | 'app' | 'player',
 			...(seo?.twitterHandle && { site: seo.twitterHandle }),
 		},
 		robots: { index: true, follow: true },
-        icons: {
-            icon: '/favicon.ico?v=2',
-            shortcut: '/favicon.ico?v=2',
-        },
 	};
 }
 
@@ -127,6 +126,14 @@ export default async function RootLayout({
 						/>
 					</noscript>
 				)}
+				{!isStudioRoute &&
+					renderJsonLd({
+						'@context': 'https://schema.org',
+						'@type': 'Organization',
+						name: BRAND_NAME,
+						url: SITE_URL,
+						logo: `${SITE_URL}/icon.png`,
+					})}
 				{page}
 				{isDraftMode && !isStudioRoute && <DraftModeBanner />}
 				<Toaster

@@ -1,9 +1,8 @@
 import type { MetadataRoute } from 'next';
+import { SITE_URL } from '@/lib/brand';
 import { client } from '@/sanity/lib/client';
 
 export const revalidate = 3600; // Revalidate every hour
-
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://pageauthoritypro.com';
 
 const NON_ROUTE_PAGE_SLUGS = ['blog-details', 'case-study-details'];
 
@@ -49,21 +48,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 	]);
 
 	const pageEntries: MetadataRoute.Sitemap = pages.map(({ slug, updatedAt }) => ({
-		url: slug === '/' ? `${BASE_URL}/` : `${BASE_URL}/${slug}`,
+		url: slug === '/' ? `${SITE_URL}/` : `${SITE_URL}/${slug}`,
 		lastModified: new Date(updatedAt),
 		changeFrequency: CHANGE_FREQUENCY_BY_SLUG[slug] ?? 'monthly',
 		priority: PRIORITY_BY_SLUG[slug] ?? 0.6,
 	}));
 
 	const blogEntries: MetadataRoute.Sitemap = blogs.map(({ slug, updatedAt }) => ({
-		url: `${BASE_URL}/blogs/${slug}`,
+		url: `${SITE_URL}/blogs/${slug}`,
 		lastModified: new Date(updatedAt),
 		changeFrequency: 'monthly',
 		priority: 0.7,
 	}));
 
 	const caseStudyEntries: MetadataRoute.Sitemap = caseStudies.map(({ slug, updatedAt }) => ({
-		url: `${BASE_URL}/case-studies/${slug}`,
+		url: `${SITE_URL}/case-studies/${slug}`,
 		lastModified: new Date(updatedAt),
 		changeFrequency: 'monthly',
 		priority: 0.7,

@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
+import { SITE_URL } from '@/lib/brand';
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://pageauthoritypro.com';
 
 export default function robots(): MetadataRoute.Robots {
 	return {
@@ -11,7 +11,7 @@ export default function robots(): MetadataRoute.Robots {
 				disallow: ['/studio/', '/api/'],
 			},
 		],
-		sitemap: `${BASE_URL}/sitemap.xml`,
-		host: BASE_URL,
+		sitemap: `${SITE_URL}/sitemap.xml`,
+		host: SITE_URL,
 	};
 }

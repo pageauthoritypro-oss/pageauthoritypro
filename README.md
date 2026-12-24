@@ -1,4 +1,4 @@
-# Page Authority Pro Deploy
+# CTRL Marketing Deploy
 
 A modern Next.js 16 application with Sanity CMS integration, featuring real-time content updates, advanced SEO, and visual editing capabilities.
 
@@ -65,7 +65,7 @@ For detailed setup instructions, see [Setup Guide](./docs/SETUP.md).
 ## 📁 Project Structure
 
 ```
-page-authority-pro/
+ctrl-marketing/
 ├── docs/                    # 📚 Documentation
 ├── src/
 │   ├── app/                # 🎯 Next.js App Router
